@@ -115,6 +115,8 @@ if env.bool("USE_S3", default=False):
     AWS_S3_REGION_NAME = env("AWS_S3_REGION_NAME", default=None)
     AWS_ACCESS_KEY_ID = env("AWS_ACCESS_KEY_ID", default=None)
     AWS_SECRET_ACCESS_KEY = env("AWS_SECRET_ACCESS_KEY", default=None)
+    # Public host files are linked from, e.g. a CDN or an R2 custom domain, when the endpoint itself is private.
+    AWS_S3_CUSTOM_DOMAIN = env("AWS_S3_CUSTOM_DOMAIN", default=None)
     AWS_QUERYSTRING_AUTH = False
     AWS_DEFAULT_ACL = None
 

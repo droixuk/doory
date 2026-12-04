@@ -20,6 +20,10 @@ AWS_ACCESS_KEY_ID=...
 AWS_SECRET_ACCESS_KEY=...
 ```
 
+For Cloudflare R2, the endpoint is `https://<account id>.r2.cloudflarestorage.com` and the region `auto`. R2's
+endpoint only answers signed requests, so give the bucket a public custom domain and set
+`AWS_S3_CUSTOM_DOMAIN` to it (for example `media.example.com`).
+
 Restart the services, then run the [content](../self-hosting/content.md) commands again so fonts, packs, audio
 and models are copied into the bucket.
 

@@ -31,6 +31,7 @@ add a row to the matching section (see [CONTRIBUTING.md](../../CONTRIBUTING.md#d
 | `SECURE_COOKIES` | `true` in production | Send session and CSRF cookies over HTTPS only |
 | `NUM_PROXIES` | `1` | Number of reverse proxies in front of the API, used by rate limiting. Keep `1`: the bundled nginx passes the real client address on itself. A TLS proxy with a public address needs `set_real_ip_from` in nginx instead (see [troubleshooting](troubleshooting.md)) |
 | `CSRF_TRUSTED_ORIGINS` | `SITE_URL` | Origins allowed to send forms, comma separated. Without Docker only: under Docker, compose sets it from `SITE_URL`, so a value in `.env` has no effect |
+| `NGINX_REAL_IP_HEADER` | `X-Forwarded-For` | Docker only, set on the `web` service: header nginx takes the client address from. Behind Cloudflare use `CF-Connecting-IP`, and only when the origin accepts nothing but Cloudflare's traffic |
 | `CORS_ALLOWED_ORIGINS` | none in production | Origins on other domains that may call the API from a browser |
 
 ## Ports and build options (Docker)
@@ -74,6 +75,7 @@ add a row to the matching section (see [CONTRIBUTING.md](../../CONTRIBUTING.md#d
 | `AWS_S3_REGION_NAME` | | Region |
 | `AWS_ACCESS_KEY_ID` | | Access key |
 | `AWS_SECRET_ACCESS_KEY` | | Secret key |
+| `AWS_S3_CUSTOM_DOMAIN` | | Host that files are linked from, without `https://`, when the endpoint itself needs signed requests: a CDN, or a Cloudflare R2 bucket's custom domain |
 | `USER_STORAGE_QUOTA_BYTES` | `2147483648` (2 GB) | Upload space per user |
 | `MAX_DESIGNS_PER_USER` | `5000` | Designs per user |
 | `MAX_API_TOKENS_PER_USER` | `20` | MCP tokens per user |
